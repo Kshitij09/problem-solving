@@ -1,0 +1,30 @@
+# Two databases in one Postgres container:
+#   payments  - our payment service (schema.sql)
+#   provider  - the fake card provider (provider.sql)
+# They are separate databases on purpose: like the real systems, you can't join across them or
+# write both in one transaction.
+#
+# Init scripts run only when the volume is empty. After changing a .sql file:
+#   docker compose down -v && docker compose up -d
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: payments
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+      - ./schema.sql:/schema/payments.sql:ro
+      - ./provider.sql:/schema/provider.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d payments"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:
