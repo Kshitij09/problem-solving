@@ -11,8 +11,10 @@ code:
   modifiers:
     - name: removeUselessComments
   python3:
-    out_dir: leetcode
-    # Must match python/.venv (.python-version, managed by uv).
+    out_dir: .
+    # leetgo runs `leetgo test` with .venv/bin/python here, which is the uv venv (it has leetgo_py).
+    # Must match .python-version. If a leetgo upgrade bumps its deps it recreates .venv with pip;
+    # run `uv sync` afterwards to restore pytest.
     executable: python3.14
 leetcode:
   site: https://leetcode.com

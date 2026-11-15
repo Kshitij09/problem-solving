@@ -5,9 +5,8 @@
     <content url="file://$MODULE_DIR$">
       <sourceFolder url="file://$MODULE_DIR$/tools" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
-      <excludeFolder url="file://$MODULE_DIR$/leetcode/.venv" />
     </content>
-    <orderEntry type="jdk" jdkName="uv (python)" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="uv (problem-solving)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>

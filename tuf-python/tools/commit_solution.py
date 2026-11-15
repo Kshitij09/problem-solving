@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Commits a solved problem with a consistent message.
+"""Commits a solved problem with a consistent message. From tuf-python/:
 
-    tools/commit_solution.py tuf/0138.find-the-repeating-and-missing-number
-    tools/commit_solution.py tuf/0138.find-the-repeating-and-missing-number/solution_xor.py
+    tools/commit_solution.py 0138.find-the-repeating-and-missing-number
+    tools/commit_solution.py 0138.find-the-repeating-and-missing-number/solution_xor.py
     tools/commit_solution.py --dry-run --note "O(1) space with XOR" <path>
 
 <path> is a problem directory (commits everything changed in it) or solution files in one
@@ -57,7 +57,7 @@ def parse_tuf(problem_dir: Path) -> Problem:
 
 # Repo-relative directory holding one subdirectory per problem -> parser for those.
 SITES: dict[str, Callable[[Path], Problem]] = {
-    "python/tuf": parse_tuf,
+    "tuf-python": parse_tuf,
 }
 
 

@@ -16,7 +16,7 @@ def tuf_solution(body: str = "sys.exit(0)") -> str:
 
 
 def test_alternative_name():
-    assert alternative_name("python/tuf/0138.x/solution_xor.py") == "xor"
+    assert alternative_name("tuf-python/0138.x/solution_xor.py") == "xor"
     assert alternative_name("solution.py") is None
     assert alternative_name("testcases.txt") is None
 
@@ -74,7 +74,7 @@ def last_message(repo: Path) -> str:
 
 
 def test_solve_then_alternative_then_update(repo):
-    problem = repo / "python/tuf/0138.find-the-repeating-and-missing-number"
+    problem = repo / "tuf-python/0138.find-the-repeating-and-missing-number"
     problem.mkdir(parents=True)
     (problem / "solution.py").write_text(tuf_solution())
     (problem / "testcases.txt").write_text("input: {}\noutput:\n")
@@ -94,7 +94,7 @@ def test_solve_then_alternative_then_update(repo):
 
 
 def test_failing_solution_is_not_committed(repo, capsys):
-    problem = repo / "python/tuf/0001.x"
+    problem = repo / "tuf-python/0001.x"
     problem.mkdir(parents=True)
     (problem / "solution.py").write_text(tuf_solution("sys.exit(1)"))
 

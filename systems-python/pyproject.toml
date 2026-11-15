@@ -1,0 +1,20 @@
+# Backend/system micro patterns (idempotency keys, outbox, locks, ...), one directory per pattern,
+# each with its own docker-compose.yml and SQL. Run from here:
+#   uv sync          # create/refresh .venv from uv.lock
+#   uv run pytest    # tests; ones needing a pattern's containers expect `docker compose up -d` there
+[project]
+name = "systems-python"
+version = "0"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+addopts = "-q"
+norecursedirs = [".venv", ".*"]

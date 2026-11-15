@@ -65,4 +65,4 @@ __pycache__/
 
 ### leetgo ###
 .env
-python/leetcode/requirements.txt
+leetcode-python/requirements.txt

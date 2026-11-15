@@ -1,8 +1,8 @@
-# Python tooling for projects/ and leetcode/, managed by uv. Run from this directory:
+# LeetCode solutions in Python, one directory per problem (`leetgo pick <id>`). Run from here:
 #   uv sync          # create/refresh .venv from uv.lock
-#   uv run pytest    # run every Python test
+#   uv run pytest    # run every problem's examples, plus a submission check (tools/pytest_leetgo.py)
 [project]
-name = "problem-solving"
+name = "leetcode-python"
 version = "0"
 requires-python = ">=3.14"
 dependencies = []
@@ -19,7 +19,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["projects", "leetcode", "tools"]
+testpaths = ["."]
 pythonpath = ["tools"]
 addopts = "-q -p pytest_leetgo"
 norecursedirs = [".venv", ".*"]

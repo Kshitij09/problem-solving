@@ -1,0 +1,21 @@
+# takeUforward solutions in Python, one directory per problem (`tuf pick <slug>`). Run from here:
+#   uv sync                     # create/refresh .venv; `tuf test` uses its python
+#   tuf test <nnnn>.<slug>      # run a problem's solutions against its testcases.txt
+#   tools/commit_solution.py <nnnn>.<slug>
+#   uv run pytest               # test tools/ (solutions run through tuf test, not pytest)
+[project]
+name = "tuf-python"
+version = "0"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# Only the tooling: solution files run their harness (and sys.exit) on import.
+testpaths = ["tools"]
+addopts = "-q"
