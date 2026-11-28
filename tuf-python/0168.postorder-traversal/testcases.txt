@@ -1,0 +1,8 @@
+input: {"root":"1 4 null 4 2"}
+output: [4, 2, 4, 1]
+
+input: {"root":"1 null 2 3"}
+output: [3, 2, 1]
+
+input: {"root":"4 2 98 5 null 3"}
+output: [5, 2, 3, 98, 4]
