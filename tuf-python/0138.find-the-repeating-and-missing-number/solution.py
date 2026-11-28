@@ -17,41 +17,13 @@ class Solution:
 
 
 if __name__ == "__main__":
-    # Runs the cases in testcases.txt. Not submitted.
-    import json
-    import re
+    # Runs the cases in testcases.txt with ../harness.py. Not submitted.
     import sys
-    import traceback
     from pathlib import Path
 
-    def parse(value):
-        try:
-            return json.loads(value)
-        except json.JSONDecodeError:
-            return value
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from harness import run
 
-    def read_cases(path):
-        for block in re.split(r"\n\s*\n", path.read_text().strip()):
-            fields = {}
-            for line in block.splitlines():
-                key, _, value = line.partition(":")
-                fields[key.strip()] = value.strip()
-            yield fields["input"], fields.get("output", "")
-
-    failed = 0
-    for n, (args, want) in enumerate(read_cases(Path(__file__).with_name("testcases.txt")), 1):
-        try:
-            got = json.dumps(Solution().findMissingRepeatingNumbers(**json.loads(args)))
-        except Exception:
-            failed += 1
-            print(f"case {n}: ERROR  input {args}")
-            traceback.print_exc(file=sys.stdout)
-            continue
-        if not want:
-            print(f"case {n}: ?      got {got} (no expected output)")
-        elif parse(got) == parse(want):
-            print(f"case {n}: PASS   {got}")
-        else:
-            failed += 1
-            print(f"case {n}: FAIL   input {args}\n        got  {got}\n        want {want}")
-    sys.exit(1 if failed else 0)
+    # any_order=True when the problem accepts the answer in any order: lists
+    # are then compared as multisets, at every level of nesting.
+    run(Solution().findMissingRepeatingNumbers, any_order=False)
