@@ -11,20 +11,15 @@
 
 class Solution:
     def inorder(self, root):
-        stack = []
-        cur = root
-        last = None
-        visited = []
-        while cur is not None or stack:
-            while cur is not None:
+        visited, stack, cur = [], [], root
+        while cur or stack:
+            while cur:
                 stack.append(cur)
                 cur = cur.left
-            if not stack: break
             cur = stack.pop()
             visited.append(cur.data)
             cur = cur.right
         return visited
-
 # @code=end
 
 
