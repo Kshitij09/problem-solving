@@ -8,23 +8,22 @@
 #         self.data= val
 #         self.left = left
 #         self.right = right
-from collections import deque
-
+"""
+        1
+      2   3
+   4        7
+     5
+   6
+"""
 class Solution:
     def preorder(self, root):
-        visited = []
-        stack = deque()
-        cur = root
-        while cur is not None:
-            visited.append(cur.data)
-            stack.append(cur)
-            if cur.left is not None:
+        visited, stack, cur = [], [], root
+        while cur or stack:
+            while cur:
+                visited.append(cur.data)
+                stack.append(cur)
                 cur = cur.left
-            else:
-                cur = None
-                while cur is None and len(stack) > 0:
-                    cur = stack.pop()
-                    cur = cur.right
+            cur = stack.pop().right
         return visited
 # @code=end
 
