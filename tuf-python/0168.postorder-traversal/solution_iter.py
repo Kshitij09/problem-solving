@@ -27,29 +27,17 @@ c: x
 """
 class Solution:
     def postorder(self, root):
-        stack = []
-        cur = root
-        visited = []
-        while cur is not None or stack:
-            # Walk down the left side, stacking each node on the way.
-            while cur is not None:
+        visited, stack, cur, last = [], [], root, None
+        while cur or stack:
+            while cur:
                 stack.append(cur)
                 cur = cur.left
-
-            # Top has a right subtree we haven't done yet: go do it.
-            right = stack[-1].right
-            if right is not None:
-                cur = right
+            top = stack[-1]
+            if top.right and top.right is not last:
+                cur = top.right
                 continue
-
-            # Top has no right subtree, so it's finished: print it.
-            done = stack.pop()
-            visited.append(done.data)
-            # Climb up while we're coming back from a right child:
-            # that parent has now finished both sides too.
-            while stack and stack[-1].right is done:
-                done = stack.pop()
-                visited.append(done.data)
+            visited.append(top.data)
+            last = stack.pop()
         return visited
 # @code=end
 
